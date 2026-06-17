@@ -1,0 +1,122 @@
+<Window x:Class="_2026._05._20_Projekt_.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_2026._05._20_Projekt_"
+        mc:Ignorable="d"
+        Title="Flag Guessing Game" Height="600" Width="900" MinWidth="700" MinHeight="480"
+        Background="#FFF7F9FC" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="OptionButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FFE5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter Margin="8,6" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,12">
+            <TextBlock Text="Flag Guessing Game" FontSize="24" FontWeight="Bold" Foreground="#FF0F172A"/>
+            <TextBlock Text="  —  Guess the country from its flag" FontSize="14" VerticalAlignment="Center" Foreground="#FF475569" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <!-- Main area -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Flag display -->
+            <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="16" BorderBrush="#FFE6EEF8" BorderThickness="1" >
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="0,0,0,8">
+                        <TextBlock Text="Current Flag" FontWeight="SemiBold" FontSize="16" Foreground="#FF0F172A"/>
+                        <TextBlock Text="  •  Identify the country" FontSize="13" Foreground="#FF64748B" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- GEÄNDERT: Bereich füllt den Platz, Bild skaliert mit (wird bei Vollbild groß). -->
+                    <Border Grid.Row="1" Background="#FFF3F7FF" CornerRadius="8" Padding="24">
+                        <!-- Erde-Pfad (nur für die Design-Vorschau; zur Laufzeit setzt der Code das Bild). -->
+                        <Image x:Name="FlagImage" Stretch="Uniform"
+                               Source="file:///C:/Users/danie/OneDrive/Área%20de%20Trabalho/Projekt2/Projekt2/Erde/Erde.png"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Options / Modes / Answers -->
+            <StackPanel Grid.Column="1" Orientation="Vertical">
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#FFE6EEF8" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Choose" FontWeight="SemiBold" FontSize="15" Foreground="#FF0F172A" Margin="0,0,0,8"/>
+                        <StackPanel x:Name="OptionPanel" Orientation="Vertical">
+                            <!-- Mode buttons shown at start; these are reused for options during gameplay -->
+                            <Button Style="{StaticResource OptionButton}" Content="10 Flags — Easy" />
+                            <Button Style="{StaticResource OptionButton}" Content="10 Flags — Europe" />
+                            <Button Style="{StaticResource OptionButton}" Content="Practice — All" />
+                            <Button Style="{StaticResource OptionButton}" Content="Random 10" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Vertical" Margin="0,12,0,0">
+                    <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#FFE6EEF8" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Game Info" FontWeight="SemiBold" FontSize="14" Foreground="#FF0F172A" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="ScoreText" Text="Score: 0" FontSize="13" Foreground="#FF0F172A" Margin="0,2,0,2"/>
+                            <TextBlock x:Name="ProgressText" Text="Progress: 0 / 0" FontSize="13" Foreground="#FF0F172A" Margin="0,2,0,2"/>
+                            <TextBlock x:Name="ModeText" Text="Mode: Main Menu" FontSize="13" Foreground="#FF0F172A" Margin="0,2,0,2"/>
+
+                            <!-- Scores als vertikale Tabelle (wird im Code gefüllt) -->
+                            <TextBlock Text="Scores" FontWeight="SemiBold" FontSize="13" Foreground="#FF0F172A" Margin="0,8,0,4"/>
+                            <ScrollViewer MaxHeight="230" VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="ScoresPanel"/>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- "Next"-Button wurde entfernt – es geht automatisch weiter. -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,12,0,0">
+                        <Button x:Name="MainMenuButton" Content="Main Menu" Margin="6,0,0,0" Padding="8,6" MinWidth="110" Visibility="Collapsed"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock Text="Tip: Select a mode to start. Good luck!" Foreground="#FF64748B" FontSize="12" HorizontalAlignment="Left"/>
+        </Grid>
+    </Grid>
+</Window>

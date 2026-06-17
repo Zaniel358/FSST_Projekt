@@ -1,0 +1,16 @@
+# ---- .NET / Visual Studio Build-Artefakte ----
+[Bb]in/
+[Oo]bj/
+
+# ---- Visual Studio Cache & Benutzer-Dateien ----
+.vs/
+*.user
+
+# ---- Zur Laufzeit erzeugte Highscores (kein Quellcode) ----
+Score/
+
+# ---- Lokale Claude-Code-Einstellungen ----
+.claude/settings.local.json
+
+# ---- Leere Restdatei (gehört zu keinem Projekt) ----
+/MainWindow.xaml.cs
